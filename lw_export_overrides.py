@@ -231,6 +231,8 @@ def should_exclude(
 def write_overrides(prefs: Iterable[tuple[str, str]], out_path: Path) -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     header = (
+        "null;\n"
+        "\n"
         "/**\n"
         " * Generated from prefs.js user preferences\n"
         " * Policy-only, privacy-first: no IDs, timestamps, counters, UI state, or font pinning\n"
