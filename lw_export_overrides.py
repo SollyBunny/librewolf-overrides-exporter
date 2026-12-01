@@ -153,6 +153,7 @@ def candidate_base_dirs() -> list[Path]:
     home = Path.home()
     return [
         home / ".librewolf",
+        home / ".config" / "librewolf" / "librewolf",
         home / ".var" / "app" / "io.gitlab.librewolf-community" / ".librewolf",
     ]
 
@@ -188,13 +189,14 @@ def pick_default_profile_dir(base_dir: Path) -> Path:
 
 
 def autodetect_base_dir() -> Path:
-    for bd in candidate_base_dirs():
+    bds = candidate_base_dirs()
+    for bd in bds:
         try:
             pick_default_profile_dir(bd)
             return bd
         except Exception:  # noqa BLE001
             continue
-    return Path.home() / ".librewolf"
+    return bds[0]
 
 
 def iter_user_prefs(prefs_js: Path) -> Iterable[tuple[str, str]]:
