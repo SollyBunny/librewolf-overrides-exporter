@@ -240,7 +240,7 @@ def write_overrides(prefs: Iterable[tuple[str, str]], out_path: Path) -> None:
             f.write(f'pref("{name}", {value});\n')
 
 
-def main() -> int:
+def main():
     ap = argparse.ArgumentParser(
         description="Export LibreWolf policy prefs to librewolf.overrides.cfg (privacy-first)"
     )
@@ -285,8 +285,6 @@ def main() -> int:
         for n, v in dropped:
             print(f'# user_pref("{n}", {v});')
 
-    return 0
-
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
