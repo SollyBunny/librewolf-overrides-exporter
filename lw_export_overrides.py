@@ -236,6 +236,10 @@ def write_overrides(prefs: Iterable[tuple[str, str]], out_path: Path) -> None:
         " * Policy-only, privacy-first: no IDs, timestamps, counters, UI state, or font pinning\n"
         " */"
     )
+    if out_path.exists():
+        with out_path.open("r", encoding="utf-8", newline="\n") as f:
+            if f.read(len(header)) != header:
+                raise RuntimeError("File already exists with non matching header")
     with out_path.open("w", encoding="utf-8", newline="\n") as f:
         f.write(header + "\n\n")
         for name, value in prefs:
