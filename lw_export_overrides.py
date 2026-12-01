@@ -23,6 +23,7 @@ DEFAULT_EXCLUDE_PREFIXES = [
     "browser.protections_panel.",
     "browser.termsofuse.",
     "devtools.",
+    "datareporting.",
     # remote settings / region / connectivity bookkeeping
     "services.settings.",
     "browser.region.",
@@ -35,6 +36,8 @@ DEFAULT_EXCLUDE_PREFIXES = [
     # extensions churn
     "extensions.getAddons.",
     "extensions.systemAddonSet",  # JSON blob state
+    "extensions.installedDistroAddon.",
+    "extensions.quarantineIgnoredByUser.",
     # telemetry/reporting caches
     "toolkit.telemetry.cached",
     "datareporting.dau.cached",
@@ -86,6 +89,9 @@ DEFAULT_EXCLUDE_SUBSTRINGS = [
     "mostrecent",
     "applied",
     "processed",
+    "-clicks",
+    "hasunsubmitteddata",
+    "colorway-builtin-themes-cleanup",
     # known state blobs / revealing prefs
     "persistedactions",
     "uicustomization",
@@ -103,10 +109,12 @@ DEFAULT_EXCLUDE_REGEXES = [
     r"^extensions\.webextensions\.uuids$",  # critical: never pin
     r"^privacy\.purge_trackers\.(last_purge|date_in_cookie_database)$",
     r"^privacy\.sanitize\.pending$",
+    r"^privacy\.userContext\.extension$",
     r"^browser\.search\.totalSearches$",
     r"^browser\.pageActions\.persistedActions$",
     r"^browser\.uiCustomization\.state$",
     r"^browser\.urlbar\.resultGroups$",
+    r"^browser\.newtabpage\.activity-stream\.widgets\.privacy\.celebrationState$",
     r"^extensions\.quarantinedDomains\.list$",
     r"^security\.sandbox\.content\.tempDirSuffix$",
     r"^gfx\.blacklist\.",
