@@ -258,7 +258,9 @@ def main():
     if not prefs_js.is_file():
         raise FileNotFoundError(prefs_js)
 
-    out_path = args.output or (base_dir / "librewolf.overrides.cfg")
+    out_path = args.output or base_dir
+    if out_path.is_dir():
+        out_path /= "librewolf.overrides.cfg"
 
     exclude_prefixes = DEFAULT_EXCLUDE_PREFIXES
     exclude_substrings = DEFAULT_EXCLUDE_SUBSTRINGS
