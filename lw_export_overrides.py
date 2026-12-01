@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import configparser
 import re
+import sys
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -238,6 +239,11 @@ def write_overrides(prefs: Iterable[tuple[str, str]], out_path: Path) -> None:
         " * Policy-only, privacy-first: no IDs, timestamps, counters, UI state, or font pinning\n"
         " */"
     )
+    if str(out_path) == "-":
+        print(header + "\n")
+        for name, value in prefs:
+            print(f'pref("{name}", {value});')
+        return
     if out_path.exists():
         with out_path.open("r", encoding="utf-8", newline="\n") as f:
             if f.read(len(header)) != header:
@@ -282,13 +288,13 @@ def main():
         else:
             kept.append((name, value))
 
-    write_overrides(kept, out_path)
+    print(f"Profile:  {profile_dir}", file=sys.stderr)
+    print(f"Read:     {len(kept) + len(dropped)} prefs", file=sys.stderr)
+    print(f"Written:  {len(kept)} prefs", file=sys.stderr)
+    print(f"Skipped:  {len(dropped)} prefs", file=sys.stderr)
+    print(f"Output:   {out_path}", file=sys.stderr)
 
-    print(f"Profile:  {profile_dir}")
-    print(f"Read:     {len(kept) + len(dropped)} prefs")
-    print(f"Written:  {len(kept)} prefs")
-    print(f"Skipped:  {len(dropped)} prefs")
-    print(f"Output:   {out_path}")
+    write_overrides(kept, out_path)
 
     if args.print_skipped:
         print("\n# --- skipped prefs (audit) ---")
